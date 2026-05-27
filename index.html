@@ -1,0 +1,1366 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BYTEFEST 2026 — Festival Teknologi & Kreativitas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --teal: #1a9e96;
+    --teal-dark: #0d7a73;
+    --teal-light: #4ecdc4;
+    --mint: #e8f5e1;
+    --yellow-green: #c8e86b;
+    --cream: #f5f2e8;
+    --dark: #0f1f1e;
+    --ink: #1a2e2d;
+    --mid: #4a6b69;
+    --stroke: 1.5px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.2rem 2rem;
+    background: var(--cream);
+    border-bottom: 1.5px solid var(--ink);
+    mix-blend-mode: normal;
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: 1.1rem;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--teal); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--ink);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--teal); }
+  .nav-cta {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    background: var(--teal);
+    color: white;
+    padding: 0.5rem 1.2rem;
+    border: 1.5px solid var(--teal);
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+  .nav-cta:hover { background: transparent; color: var(--teal); }
+
+  .hamburger { display: none; background: none; border: none; cursor: pointer; }
+  .hamburger span {
+    display: block; width: 22px; height: 1.5px;
+    background: var(--ink); margin: 5px 0;
+    transition: transform 0.3s;
+  }
+  .mobile-menu {
+    display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+    background: var(--teal); z-index: 200;
+    flex-direction: column; justify-content: center; align-items: center; gap: 2.5rem;
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem; font-weight: 700;
+    color: white; text-decoration: none;
+    border-bottom: 1.5px solid rgba(255,255,255,0.3);
+    padding-bottom: 0.5rem; width: 70%; text-align: center;
+  }
+  .mobile-close {
+    position: absolute; top: 1.5rem; right: 2rem;
+    background: none; border: none; cursor: pointer;
+    font-size: 2rem; color: white;
+  }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    padding-top: 70px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-bottom: 1.5px solid var(--ink);
+    overflow: hidden;
+  }
+  .hero-left {
+    padding: 4rem 3rem 4rem 2.5rem;
+    border-right: 1.5px solid var(--ink);
+    display: flex; flex-direction: column; justify-content: space-between;
+    position: relative;
+  }
+  .hero-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--mid);
+    display: flex; align-items: center; gap: 0.8rem;
+  }
+  .hero-tag::after {
+    content: ''; flex: 1; height: 1px; background: var(--mid);
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(4rem, 9vw, 8rem);
+    font-weight: 900;
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+    color: var(--ink);
+    margin: 1.5rem 0;
+  }
+  .hero-title .accent { color: var(--teal); font-style: italic; }
+  .hero-title .year {
+    font-size: 0.35em;
+    font-weight: 400;
+    font-style: normal;
+    color: var(--mid);
+    display: block;
+    letter-spacing: 0.1em;
+    font-family: 'Space Mono', monospace;
+  }
+  .hero-desc {
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: var(--mid);
+    max-width: 360px;
+    margin-bottom: 2rem;
+  }
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    background: var(--teal);
+    color: white;
+    padding: 0.9rem 2rem;
+    border: 1.5px solid var(--teal);
+    text-decoration: none;
+    transition: all 0.25s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--teal-dark); border-color: var(--teal-dark); }
+  .btn-outline {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    background: transparent;
+    color: var(--ink);
+    padding: 0.9rem 2rem;
+    border: 1.5px solid var(--ink);
+    text-decoration: none;
+    transition: all 0.25s;
+    display: inline-block;
+  }
+  .btn-outline:hover { background: var(--ink); color: var(--cream); }
+
+  .hero-prize-band {
+    background: var(--yellow-green);
+    padding: 1.2rem 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    border-top: 1.5px solid var(--ink);
+  }
+  .prize-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--ink);
+  }
+  .prize-amount {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: var(--ink);
+  }
+  .prize-icon { opacity: 0.6; }
+
+  .hero-right {
+    position: relative;
+    background: var(--teal);
+    display: flex; flex-direction: column;
+    justify-content: center; align-items: center;
+    overflow: hidden;
+    min-height: 500px;
+  }
+  .hero-art {
+    width: 100%; height: 100%;
+    position: absolute; top: 0; left: 0;
+  }
+  .hero-right-content {
+    position: relative; z-index: 2;
+    padding: 3rem;
+    text-align: center;
+  }
+  .hero-stat {
+    color: white;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 1rem;
+    opacity: 0.7;
+  }
+  .countdown {
+    display: flex; gap: 0; margin: 1.5rem 0;
+  }
+  .count-unit {
+    text-align: center;
+    padding: 1rem 1.2rem;
+    border: 1.5px solid rgba(255,255,255,0.4);
+    margin-right: -1.5px;
+  }
+  .count-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: white;
+    line-height: 1;
+    display: block;
+  }
+  .count-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: rgba(255,255,255,0.6);
+    display: block;
+    margin-top: 0.3rem;
+  }
+  .hero-who {
+    color: rgba(255,255,255,0.9);
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+    margin-top: 2rem;
+  }
+  .hero-who span {
+    display: inline-block;
+    border: 1px solid rgba(255,255,255,0.4);
+    padding: 0.3rem 0.8rem;
+    margin: 0.3rem;
+  }
+
+  /* ── SECTION SHARED ── */
+  section { position: relative; }
+  .section-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--mid);
+    display: flex; align-items: center; gap: 0.8rem;
+    margin-bottom: 1rem;
+  }
+  .section-label::before {
+    content: ''; width: 30px; height: 1px; background: var(--mid);
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+  }
+  .section-title .italic { font-style: italic; color: var(--teal); }
+
+  /* ── ABOUT ── */
+  #about {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-bottom: 1.5px solid var(--ink);
+  }
+  .about-left {
+    padding: 5rem 3rem;
+    border-right: 1.5px solid var(--ink);
+  }
+  .about-text {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: var(--mid);
+    margin: 2rem 0;
+    max-width: 420px;
+  }
+  .about-features {
+    display: flex; flex-direction: column; gap: 1.5rem;
+    margin-top: 3rem;
+  }
+  .feature-item {
+    display: flex; gap: 1.5rem; align-items: flex-start;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid rgba(0,0,0,0.08);
+  }
+  .feature-item:last-child { border-bottom: none; }
+  .feature-icon {
+    flex-shrink: 0;
+    width: 48px; height: 48px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .feature-item h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+  }
+  .feature-item p { font-size: 0.85rem; color: var(--mid); line-height: 1.6; }
+
+  .about-right {
+    background: var(--mint);
+    padding: 5rem 3rem;
+    display: flex; flex-direction: column; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+  .about-art { position: absolute; bottom: 0; right: 0; opacity: 0.15; }
+  .visi-misi { position: relative; z-index: 1; }
+  .vm-block { margin-bottom: 3rem; }
+  .vm-block h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 900;
+    margin-bottom: 1rem;
+    color: var(--ink);
+  }
+  .vm-block p { font-size: 0.95rem; line-height: 1.7; color: var(--mid); }
+  .misi-list {
+    list-style: none;
+    display: flex; flex-direction: column; gap: 0.8rem;
+    margin-top: 1rem;
+  }
+  .misi-list li {
+    display: flex; align-items: flex-start; gap: 1rem;
+    font-size: 0.9rem; color: var(--mid);
+  }
+  .misi-list li::before {
+    content: '—'; color: var(--teal); font-weight: 700; flex-shrink: 0;
+  }
+
+  /* ── LOMBA ── */
+  #lomba {
+    border-bottom: 1.5px solid var(--ink);
+  }
+  .lomba-header {
+    padding: 4rem 2.5rem 2rem;
+    display: flex; justify-content: space-between; align-items: flex-end;
+    border-bottom: 1.5px solid var(--ink);
+  }
+  .lomba-header-right {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--mid);
+  }
+  .lomba-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .lomba-card {
+    padding: 2.5rem;
+    border-right: 1.5px solid var(--ink);
+    border-bottom: 1.5px solid var(--ink);
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+    cursor: pointer;
+  }
+  .lomba-card:nth-child(3n) { border-right: none; }
+  .lomba-card:hover { background: var(--teal); }
+  .lomba-card:hover .lomba-num,
+  .lomba-card:hover .lomba-name,
+  .lomba-card:hover .lomba-desc,
+  .lomba-card:hover .lomba-meta { color: white; }
+  .lomba-card:hover .lomba-art line,
+  .lomba-card:hover .lomba-art path,
+  .lomba-card:hover .lomba-art circle,
+  .lomba-card:hover .lomba-art rect,
+  .lomba-card:hover .lomba-art polyline { stroke: rgba(255,255,255,0.7); }
+  .lomba-card:hover .lomba-tag { background: rgba(255,255,255,0.2); color: white; border-color: rgba(255,255,255,0.4); }
+  .lomba-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    font-weight: 900;
+    color: rgba(0,0,0,0.06);
+    line-height: 1;
+    transition: color 0.3s;
+  }
+  .lomba-art {
+    width: 60px; height: 60px;
+    margin: 1rem 0;
+  }
+  .lomba-art line, .lomba-art path, .lomba-art circle,
+  .lomba-art rect, .lomba-art polyline {
+    stroke: var(--teal);
+    stroke-width: 1.5;
+    fill: none;
+    transition: stroke 0.3s;
+  }
+  .lomba-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 0.8rem;
+    transition: color 0.3s;
+  }
+  .lomba-desc {
+    font-size: 0.83rem;
+    line-height: 1.6;
+    color: var(--mid);
+    margin-bottom: 1.5rem;
+    transition: color 0.3s;
+  }
+  .lomba-meta {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--mid);
+    transition: color 0.3s;
+  }
+  .lomba-tags { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.8rem; }
+  .lomba-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.55rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 0.2rem 0.6rem;
+    border: 1px solid var(--mid);
+    color: var(--mid);
+    transition: all 0.3s;
+  }
+
+  /* ── TIMELINE ── */
+  #timeline {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    border-bottom: 1.5px solid var(--ink);
+    min-height: 400px;
+  }
+  .timeline-left {
+    padding: 4rem 2.5rem;
+    border-right: 1.5px solid var(--ink);
+    background: var(--dark);
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .timeline-left .section-title { color: white; }
+  .timeline-left .section-label { color: rgba(255,255,255,0.4); }
+  .timeline-left .section-label::before { background: rgba(255,255,255,0.2); }
+  .timeline-art-dark {
+    margin-top: 3rem; opacity: 0.3;
+  }
+  .timeline-right { padding: 4rem 2.5rem; }
+  .timeline-items { display: flex; flex-direction: column; }
+  .timeline-item {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 2rem;
+    padding: 2rem 0;
+    border-bottom: 1px solid rgba(0,0,0,0.08);
+    align-items: start;
+  }
+  .timeline-item:last-child { border-bottom: none; }
+  .tl-date {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--teal);
+    padding-top: 0.2rem;
+  }
+  .tl-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--teal);
+    margin-top: 0.5rem;
+    margin-bottom: 0.5rem;
+  }
+  .tl-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+  }
+  .tl-desc { font-size: 0.85rem; color: var(--mid); line-height: 1.5; }
+
+  /* ── FAQ ── */
+  #faq {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-bottom: 1.5px solid var(--ink);
+  }
+  .faq-left {
+    padding: 5rem 3rem;
+    border-right: 1.5px solid var(--ink);
+    background: var(--yellow-green);
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .faq-left .section-label { color: var(--ink); opacity: 0.6; }
+  .faq-left .section-label::before { background: var(--ink); opacity: 0.3; }
+  .faq-art { margin-top: auto; padding-top: 3rem; }
+  .faq-right { padding: 5rem 3rem; }
+  .faq-items { display: flex; flex-direction: column; }
+  .faq-item {
+    border-top: 1.5px solid var(--ink);
+    padding: 1.5rem 0;
+  }
+  .faq-item:last-child { border-bottom: 1.5px solid var(--ink); }
+  .faq-q {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 1rem;
+    user-select: none;
+  }
+  .faq-q .faq-toggle {
+    font-family: 'Space Mono', monospace;
+    font-size: 1.2rem;
+    color: var(--teal);
+    transition: transform 0.3s;
+    flex-shrink: 0;
+  }
+  .faq-item.open .faq-toggle { transform: rotate(45deg); }
+  .faq-a {
+    font-size: 0.88rem;
+    line-height: 1.7;
+    color: var(--mid);
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease, padding 0.3s;
+    padding-top: 0;
+  }
+  .faq-item.open .faq-a {
+    max-height: 200px;
+    padding-top: 1rem;
+  }
+
+  /* ── CTA ── */
+  #cta {
+    padding: 6rem 2.5rem;
+    background: var(--teal);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-art {
+    position: absolute; right: 0; top: 0; bottom: 0;
+    opacity: 0.08;
+  }
+  .cta-left { position: relative; z-index: 1; }
+  .cta-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: rgba(255,255,255,0.6);
+    margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .cta-label::before { content: ''; width: 30px; height: 1px; background: rgba(255,255,255,0.4); }
+  .cta-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 900;
+    color: white;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    margin-bottom: 1.5rem;
+  }
+  .cta-title em { font-style: italic; color: var(--yellow-green); }
+  .cta-desc { font-size: 0.95rem; color: rgba(255,255,255,0.7); line-height: 1.7; }
+  .cta-right { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 1.5rem; }
+  .cta-info-block {
+    border: 1.5px solid rgba(255,255,255,0.3);
+    padding: 1.5rem;
+  }
+  .cta-info-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 0.5rem;
+  }
+  .cta-info-val {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: white;
+  }
+  .btn-white {
+    display: inline-block;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    background: white;
+    color: var(--teal);
+    padding: 1rem 2.5rem;
+    border: 1.5px solid white;
+    text-decoration: none;
+    text-align: center;
+    transition: all 0.25s;
+  }
+  .btn-white:hover { background: transparent; color: white; }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 2rem 2.5rem;
+    border-top: 1.5px solid var(--ink);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    background: var(--cream);
+  }
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 900;
+    color: var(--ink);
+  }
+  .footer-logo span { color: var(--teal); }
+  .footer-copy {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--mid);
+  }
+  .footer-socials { display: flex; gap: 1.5rem; }
+  .footer-socials a {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--mid);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-socials a:hover { color: var(--teal); }
+
+  /* ── MARQUEE ── */
+  .marquee-wrap {
+    background: var(--teal);
+    border-top: 1.5px solid var(--ink);
+    border-bottom: 1.5px solid var(--ink);
+    overflow: hidden;
+    padding: 0.8rem 0;
+  }
+  .marquee-track {
+    display: flex; gap: 3rem;
+    animation: marquee 20s linear infinite;
+    white-space: nowrap;
+  }
+  .marquee-item {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: rgba(255,255,255,0.8);
+    display: flex; align-items: center; gap: 1rem;
+    flex-shrink: 0;
+  }
+  .marquee-item::after {
+    content: '✦'; color: var(--yellow-green); margin-left: 1rem;
+  }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* ── EDITORIAL DIVIDER ── */
+  .ed-divider {
+    display: flex; align-items: center; gap: 1rem;
+    padding: 1rem 2.5rem;
+    border-bottom: 1.5px solid var(--ink);
+  }
+  .ed-divider span {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.55rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--mid);
+    flex-shrink: 0;
+  }
+  .ed-divider-line { flex: 1; height: 1px; background: rgba(0,0,0,0.1); }
+
+  /* ── SPONSOR ── */
+  #sponsor {
+    padding: 3rem 2.5rem;
+    border-bottom: 1.5px solid var(--ink);
+  }
+  .sponsor-header { margin-bottom: 2.5rem; }
+  .sponsor-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--mid);
+  }
+  .sponsor-grid {
+    display: flex; gap: 0; flex-wrap: wrap;
+  }
+  .sponsor-item {
+    border: 1px solid rgba(0,0,0,0.1);
+    margin: -0.5px;
+    padding: 1.5rem 2.5rem;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--mid);
+    letter-spacing: 0.05em;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    #hero { grid-template-columns: 1fr; }
+    .hero-left { padding: 3rem 1.5rem; }
+    .hero-right { min-height: 350px; }
+    #about { grid-template-columns: 1fr; }
+    .about-left { border-right: none; border-bottom: 1.5px solid var(--ink); }
+    .lomba-grid { grid-template-columns: 1fr 1fr; }
+    .lomba-card:nth-child(2n) { border-right: none; }
+    .lomba-card:nth-child(3n) { border-right: 1.5px solid var(--ink); }
+    #timeline { grid-template-columns: 1fr; }
+    .timeline-left { border-right: none; border-bottom: 1.5px solid var(--ink); }
+    #faq { grid-template-columns: 1fr; }
+    .faq-left { border-right: none; border-bottom: 1.5px solid var(--ink); min-height: 300px; }
+    #cta { grid-template-columns: 1fr; gap: 2rem; }
+    .nav-links, .nav-cta { display: none; }
+    .hamburger { display: block; }
+  }
+  @media (max-width: 600px) {
+    .lomba-grid { grid-template-columns: 1fr; }
+    .lomba-card { border-right: none !important; }
+    .timeline-item { grid-template-columns: 80px 1fr; }
+    .hero-title { font-size: 3.5rem; }
+    nav { padding: 1rem 1.2rem; }
+    footer { flex-direction: column; align-items: flex-start; }
+  }
+
+  /* ── ANIMATION ── */
+  .fade-in {
+    opacity: 0; transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">BYTE<span>FEST</span> 2026</a>
+  <ul class="nav-links">
+    <li><a href="#about">Tentang</a></li>
+    <li><a href="#lomba">Lomba</a></li>
+    <li><a href="#timeline">Timeline</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ul>
+  <a href="#cta" class="nav-cta">Daftar Sekarang</a>
+  <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" onclick="toggleMenu()">✕</button>
+  <a href="#about" onclick="toggleMenu()">Tentang</a>
+  <a href="#lomba" onclick="toggleMenu()">Lomba</a>
+  <a href="#timeline" onclick="toggleMenu()">Timeline</a>
+  <a href="#faq" onclick="toggleMenu()">FAQ</a>
+  <a href="#cta" onclick="toggleMenu()">Daftar</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left">
+    <div>
+      <p class="hero-tag">Festival Teknologi & Kreativitas</p>
+      <h1 class="hero-title">
+        <span class="year">// 2026</span>
+        BYTE<br><span class="accent">FEST</span>
+      </h1>
+      <p class="hero-desc">
+        Festival teknologi dan kreativitas yang menghadirkan lomba, workshop, dan talkshow untuk pelajar & mahasiswa seluruh Indonesia.
+      </p>
+      <div class="hero-actions">
+        <a href="#cta" class="btn-primary">Daftar Sekarang →</a>
+        <a href="#lomba" class="btn-outline">Lihat Lomba</a>
+      </div>
+    </div>
+    <div class="hero-prize-band">
+      <span class="prize-label">Total Prize Pool</span>
+      <span class="prize-amount">IDR 999 Juta</span>
+      <svg class="prize-icon" width="28" height="28" viewBox="0 0 28 28" fill="none">
+        <path d="M14 2L16.5 9H24L18 13.5L20.5 20.5L14 16L7.5 20.5L10 13.5L4 9H11.5L14 2Z" stroke="#0f1f1e" stroke-width="1.5" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <!-- One-line art background -->
+    <svg class="hero-art" viewBox="0 0 500 700" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Abstract editorial one-line circuit art -->
+      <path d="M-20 350 Q100 200 200 350 Q300 500 400 350 Q500 200 600 350" stroke="rgba(255,255,255,0.12)" stroke-width="1.5"/>
+      <path d="M-20 400 Q100 250 200 400 Q300 550 400 400 Q500 250 600 400" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+      <!-- Code bracket art -->
+      <path d="M80 200 L50 280 L80 360" stroke="rgba(255,255,255,0.25)" stroke-width="2" stroke-linecap="round"/>
+      <path d="M420 200 L450 280 L420 360" stroke="rgba(255,255,255,0.25)" stroke-width="2" stroke-linecap="round"/>
+      <!-- Circuit lines -->
+      <line x1="100" y1="100" x2="200" y2="100" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
+      <circle cx="200" cy="100" r="4" stroke="rgba(255,255,255,0.3)" stroke-width="1.5" fill="none"/>
+      <line x1="200" y1="100" x2="200" y2="150" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
+      <line x1="200" y1="150" x2="320" y2="150" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
+      <circle cx="320" cy="150" r="4" stroke="rgba(255,255,255,0.3)" stroke-width="1.5" fill="none"/>
+      <line x1="320" y1="150" x2="320" y2="80" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
+      <line x1="320" y1="80" x2="400" y2="80" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
+      <!-- Person one-line art -->
+      <circle cx="250" cy="300" r="30" stroke="rgba(255,255,255,0.2)" stroke-width="1.5" fill="none"/>
+      <path d="M220 340 Q210 400 230 430 M280 340 Q290 400 270 430" stroke="rgba(255,255,255,0.2)" stroke-width="1.5" fill="none"/>
+      <path d="M215 380 L285 380" stroke="rgba(255,255,255,0.2)" stroke-width="1.5"/>
+      <!-- Bottom circuit -->
+      <line x1="0" y1="580" x2="150" y2="580" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+      <circle cx="150" cy="580" r="5" stroke="rgba(255,255,255,0.2)" stroke-width="1" fill="none"/>
+      <line x1="150" y1="580" x2="150" y2="620" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+      <line x1="150" y1="620" x2="350" y2="620" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+      <circle cx="350" cy="620" r="5" stroke="rgba(255,255,255,0.2)" stroke-width="1" fill="none"/>
+      <line x1="350" y1="620" x2="350" y2="580" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+      <line x1="350" y1="580" x2="500" y2="580" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+    </svg>
+
+    <div class="hero-right-content">
+      <p class="hero-stat">// Waktu Tersisa Hingga Grand Final</p>
+      <div class="countdown">
+        <div class="count-unit">
+          <span class="count-num" id="days">00</span>
+          <span class="count-label">Hari</span>
+        </div>
+        <div class="count-unit">
+          <span class="count-num" id="hours">00</span>
+          <span class="count-label">Jam</span>
+        </div>
+        <div class="count-unit">
+          <span class="count-num" id="mins">00</span>
+          <span class="count-label">Menit</span>
+        </div>
+        <div class="count-unit">
+          <span class="count-num" id="secs">00</span>
+          <span class="count-label">Detik</span>
+        </div>
+      </div>
+      <p class="hero-who">
+        Untuk:
+        <span>Mahasiswa</span>
+        <span>Pelajar SMA/SMK</span>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item">Web Development</span>
+    <span class="marquee-item">UI/UX Design</span>
+    <span class="marquee-item">Mobile Dev</span>
+    <span class="marquee-item">Game Development</span>
+    <span class="marquee-item">Data Science</span>
+    <span class="marquee-item">IDR 999 Juta Prize</span>
+    <span class="marquee-item">Web Development</span>
+    <span class="marquee-item">UI/UX Design</span>
+    <span class="marquee-item">Mobile Dev</span>
+    <span class="marquee-item">Game Development</span>
+    <span class="marquee-item">Data Science</span>
+    <span class="marquee-item">IDR 999 Juta Prize</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-left fade-in">
+    <p class="section-label">Tentang Kami</p>
+    <h2 class="section-title">Apa itu<br><span class="italic">BYTEFEST?</span></h2>
+    <p class="about-text">
+      BYTEFEST adalah festival teknologi dan kreativitas yang menjadi wadah bagi pelajar dan mahasiswa untuk berkompetisi, berkolaborasi, dan berinovasi di bidang teknologi dan kreatif.
+    </p>
+    <div class="about-features">
+      <div class="feature-item">
+        <div class="feature-icon">
+          <!-- One-line trophy art -->
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+            <path d="M12 4H28M12 4V14C12 20 20 24 20 24C20 24 28 20 28 14V4M8 4H12M28 4H32M8 4C8 4 4 4 4 10C4 14 8 16 12 14M32 4C32 4 36 4 36 10C36 14 32 16 28 14M20 24V32M14 36H26" stroke="var(--teal)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div>
+          <h3>Kompetisi Seru</h3>
+          <p>Berbagai lomba menarik dengan total hadiah ratusan juta rupiah.</p>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">
+          <!-- One-line star art -->
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+            <path d="M20 4L23.5 14H34L26 20.5L29 31L20 25L11 31L14 20.5L6 14H16.5L20 4Z" stroke="var(--teal)" stroke-width="1.5" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div>
+          <h3>Pengalaman Berharga</h3>
+          <p>Tingkatkan skill dan portofolio kamu bersama para ahli di bidangnya.</p>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">
+          <!-- One-line network art -->
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+            <circle cx="20" cy="10" r="4" stroke="var(--teal)" stroke-width="1.5"/>
+            <circle cx="8" cy="30" r="4" stroke="var(--teal)" stroke-width="1.5"/>
+            <circle cx="32" cy="30" r="4" stroke="var(--teal)" stroke-width="1.5"/>
+            <line x1="20" y1="14" x2="10" y2="27" stroke="var(--teal)" stroke-width="1.5"/>
+            <line x1="20" y1="14" x2="30" y2="27" stroke="var(--teal)" stroke-width="1.5"/>
+            <line x1="12" y1="30" x2="28" y2="30" stroke="var(--teal)" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <div>
+          <h3>Jaringan Luas</h3>
+          <p>Bertemu talenta terbaik dari berbagai sekolah & kampus di seluruh Indonesia.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="about-right fade-in">
+    <!-- One-line art background -->
+    <svg class="about-art" width="300" height="300" viewBox="0 0 300 300" fill="none">
+      <path d="M150 10 L160 80 L230 80 L175 125 L195 200 L150 160 L105 200 L125 125 L70 80 L140 80 Z" stroke="var(--teal)" stroke-width="2"/>
+      <circle cx="150" cy="150" r="120" stroke="var(--teal)" stroke-width="1" stroke-dasharray="5 5"/>
+    </svg>
+    <div class="visi-misi">
+      <div class="vm-block">
+        <h2>Visi</h2>
+        <p>Menjadi festival teknologi terbesar yang menginspirasi generasi muda untuk berinovasi.</p>
+      </div>
+      <div class="vm-block">
+        <h2>Misi</h2>
+        <ul class="misi-list">
+          <li>Menyediakan wadah kompetisi berkualitas</li>
+          <li>Mendorong kreativitas dan inovasi</li>
+          <li>Membangun komunitas teknologi positif</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDITORIAL DIVIDER -->
+<div class="ed-divider">
+  <span>Kategori Lomba 2026</span>
+  <div class="ed-divider-line"></div>
+  <span>5 Kategori</span>
+</div>
+
+<!-- LOMBA -->
+<section id="lomba">
+  <div class="lomba-header">
+    <div>
+      <p class="section-label">Kompetisi</p>
+      <h2 class="section-title">Pilih <span class="italic">Lomba</span><br>Kamu</h2>
+    </div>
+    <div class="lomba-header-right">// 5 kategori tersedia</div>
+  </div>
+
+  <div class="lomba-grid">
+    <!-- Card 1 -->
+    <div class="lomba-card fade-in">
+      <div class="lomba-num">01</div>
+      <svg class="lomba-art" viewBox="0 0 60 60" fill="none">
+        <!-- One-line web/code art -->
+        <rect x="5" y="10" width="50" height="40" rx="2"/>
+        <line x1="5" y1="20" x2="55" y2="20"/>
+        <circle cx="12" cy="15" r="2"/>
+        <circle cx="20" cy="15" r="2"/>
+        <circle cx="28" cy="15" r="2"/>
+        <path d="M15 32 L22 38 L15 44"/>
+        <path d="M45 32 L38 38 L45 44"/>
+        <line x1="26" y1="44" x2="34" y2="32"/>
+      </svg>
+      <h3 class="lomba-name">Web Development</h3>
+      <p class="lomba-desc">Buat aplikasi web terbaik versi kamu! Tunjukkan kemampuan coding dan desain dalam satu karya.</p>
+      <p class="lomba-meta">// Hadiah: Rp 50.000.000</p>
+      <div class="lomba-tags">
+        <span class="lomba-tag">Tim 1-3 Org</span>
+        <span class="lomba-tag">SMA + Mahasiswa</span>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="lomba-card fade-in">
+      <div class="lomba-num">02</div>
+      <svg class="lomba-art" viewBox="0 0 60 60" fill="none">
+        <!-- One-line UI/UX art -->
+        <rect x="8" y="8" width="44" height="44" rx="4"/>
+        <rect x="14" y="14" width="14" height="14" rx="2"/>
+        <rect x="32" y="14" width="14" height="14" rx="2"/>
+        <rect x="14" y="32" width="32" height="14" rx="2"/>
+        <line x1="17" y1="21" x2="25" y2="21"/>
+        <line x1="35" y1="21" x2="43" y2="21"/>
+      </svg>
+      <h3 class="lomba-name">UI/UX Design</h3>
+      <p class="lomba-desc">Tampilkan ide kreatifmu dalam desain yang inovatif! Rancang antarmuka yang cantik dan intuitif.</p>
+      <p class="lomba-meta">// Hadiah: Rp 40.000.000</p>
+      <div class="lomba-tags">
+        <span class="lomba-tag">Tim 1-3 Org</span>
+        <span class="lomba-tag">SMA + Mahasiswa</span>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="lomba-card fade-in">
+      <div class="lomba-num">03</div>
+      <svg class="lomba-art" viewBox="0 0 60 60" fill="none">
+        <!-- One-line mobile art -->
+        <rect x="16" y="4" width="28" height="52" rx="5"/>
+        <line x1="16" y1="12" x2="44" y2="12"/>
+        <line x1="16" y1="48" x2="44" y2="48"/>
+        <circle cx="30" cy="52" r="2"/>
+        <rect x="22" y="18" width="16" height="12" rx="2"/>
+        <line x1="22" y1="34" x2="38" y2="34"/>
+        <line x1="22" y1="40" x2="34" y2="40"/>
+      </svg>
+      <h3 class="lomba-name">Mobile Development</h3>
+      <p class="lomba-desc">Kembangkan aplikasi mobile yang bermanfaat! Inovasi di genggamanmu.</p>
+      <p class="lomba-meta">// Hadiah: Rp 35.000.000</p>
+      <div class="lomba-tags">
+        <span class="lomba-tag">Tim 1-3 Org</span>
+        <span class="lomba-tag">Mahasiswa</span>
+      </div>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="lomba-card fade-in">
+      <div class="lomba-num">04</div>
+      <svg class="lomba-art" viewBox="0 0 60 60" fill="none">
+        <!-- One-line game controller art -->
+        <path d="M10 25 Q10 15 20 15 L40 15 Q50 15 50 25 L48 40 Q47 48 40 48 Q36 48 33 44 L27 44 Q24 48 20 48 Q13 48 12 40 Z"/>
+        <line x1="22" y1="28" x2="22" y2="34"/>
+        <line x1="19" y1="31" x2="25" y2="31"/>
+        <circle cx="38" cy="28" r="2.5"/>
+        <circle cx="43" cy="33" r="2.5"/>
+        <circle cx="33" cy="33" r="2.5"/>
+        <circle cx="38" cy="38" r="2.5"/>
+      </svg>
+      <h3 class="lomba-name">Game Development</h3>
+      <p class="lomba-desc">Ciptakan game seru dan menarik! Tunjukkan kreativitasmu dalam dunia gaming.</p>
+      <p class="lomba-meta">// Hadiah: Rp 30.000.000</p>
+      <div class="lomba-tags">
+        <span class="lomba-tag">Tim 1-4 Org</span>
+        <span class="lomba-tag">SMA + Mahasiswa</span>
+      </div>
+    </div>
+
+    <!-- Card 5 -->
+    <div class="lomba-card fade-in">
+      <div class="lomba-num">05</div>
+      <svg class="lomba-art" viewBox="0 0 60 60" fill="none">
+        <!-- One-line data/chart art -->
+        <line x1="8" y1="52" x2="52" y2="52"/>
+        <line x1="8" y1="52" x2="8" y2="8"/>
+        <polyline points="14,40 22,30 30,35 38,18 46,22"/>
+        <circle cx="14" cy="40" r="2.5"/>
+        <circle cx="22" cy="30" r="2.5"/>
+        <circle cx="30" cy="35" r="2.5"/>
+        <circle cx="38" cy="18" r="2.5"/>
+        <circle cx="46" cy="22" r="2.5"/>
+      </svg>
+      <h3 class="lomba-name">Data Science</h3>
+      <p class="lomba-desc">Ubah data menjadi solusi inovatif! Manfaatkan kecerdasan data untuk memecahkan masalah nyata.</p>
+      <p class="lomba-meta">// Hadiah: Rp 25.000.000</p>
+      <div class="lomba-tags">
+        <span class="lomba-tag">Tim 1-3 Org</span>
+        <span class="lomba-tag">Mahasiswa</span>
+      </div>
+    </div>
+
+    <!-- Placeholder / CTA card -->
+    <div class="lomba-card fade-in" style="background: var(--mint); display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center;">
+      <svg width="60" height="60" viewBox="0 0 60 60" fill="none" style="margin-bottom:1rem;">
+        <circle cx="30" cy="30" r="24" stroke="var(--teal)" stroke-width="1.5"/>
+        <line x1="30" y1="18" x2="30" y2="42" stroke="var(--teal)" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="18" y1="30" x2="42" y2="30" stroke="var(--teal)" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+      <h3 class="lomba-name" style="font-size:1rem;">More Coming Soon</h3>
+      <p class="lomba-desc" style="font-size:0.8rem;">Kategori baru akan segera diumumkan!</p>
+    </div>
+  </div>
+</section>
+
+<!-- EDITORIAL DIVIDER -->
+<div class="ed-divider">
+  <span>Jadwal & Timeline</span>
+  <div class="ed-divider-line"></div>
+  <span>2026</span>
+</div>
+
+<!-- TIMELINE -->
+<section id="timeline">
+  <div class="timeline-left">
+    <div>
+      <p class="section-label" style="color:rgba(255,255,255,0.4);">Jadwal</p>
+      <h2 class="section-title" style="color:white;">Timeline<br><span class="italic">Umum</span></h2>
+    </div>
+    <!-- One-line art dark bg -->
+    <svg class="timeline-art-dark" width="200" height="200" viewBox="0 0 200 200" fill="none">
+      <path d="M10 100 Q55 10 100 100 Q145 190 190 100" stroke="rgba(255,255,255,0.5)" stroke-width="1.5"/>
+      <circle cx="10" cy="100" r="4" stroke="var(--yellow-green)" stroke-width="1.5" fill="none"/>
+      <circle cx="100" cy="100" r="4" stroke="var(--yellow-green)" stroke-width="1.5" fill="none"/>
+      <circle cx="190" cy="100" r="4" stroke="var(--yellow-green)" stroke-width="1.5" fill="none"/>
+    </svg>
+  </div>
+
+  <div class="timeline-right">
+    <div class="timeline-items">
+      <div class="timeline-item fade-in">
+        <div>
+          <p class="tl-date">1 Jan – 31 Jan 2026</p>
+          <div class="tl-dot"></div>
+        </div>
+        <div>
+          <h3 class="tl-title">Pendaftaran Dibuka</h3>
+          <p class="tl-desc">Pendaftaran peserta dibuka untuk semua kategori. Daftarkan tim kamu sebelum batas waktu!</p>
+        </div>
+      </div>
+      <div class="timeline-item fade-in">
+        <div>
+          <p class="tl-date">1 Feb – 15 Feb 2026</p>
+          <div class="tl-dot"></div>
+        </div>
+        <div>
+          <h3 class="tl-title">Seleksi & Penyisihan</h3>
+          <p class="tl-desc">Babak penyisihan online untuk semua kategori lomba. Tunjukkan kemampuan terbaikmu!</p>
+        </div>
+      </div>
+      <div class="timeline-item fade-in">
+        <div>
+          <p class="tl-date">20 Feb 2026</p>
+          <div class="tl-dot"></div>
+        </div>
+        <div>
+          <h3 class="tl-title">Pengumuman Finalis</h3>
+          <p class="tl-desc">Pengumuman peserta yang lolos ke babak final. Check email dan sosmed BYTEFEST!</p>
+        </div>
+      </div>
+      <div class="timeline-item fade-in">
+        <div>
+          <p class="tl-date">10 Mar 2026</p>
+          <div class="tl-dot" style="background: var(--yellow-green);"></div>
+        </div>
+        <div>
+          <h3 class="tl-title">Grand Final & Awarding</h3>
+          <p class="tl-desc">Babak final dan malam penganugerahan pemenang. Saksikan siapa yang terbaik!</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SPONSOR -->
+<section id="sponsor">
+  <div class="sponsor-header">
+    <p class="sponsor-label">// Didukung Oleh</p>
+  </div>
+  <div class="sponsor-grid">
+    <div class="sponsor-item">TECH INC</div>
+    <div class="sponsor-item">PIXEL CO</div>
+    <div class="sponsor-item">DEVBYTES</div>
+    <div class="sponsor-item">NEXUS</div>
+    <div class="sponsor-item">CODELABS</div>
+    <div class="sponsor-item">INNOVA</div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="faq-left">
+    <div>
+      <p class="section-label">Pertanyaan Umum</p>
+      <h2 class="section-title">FAQ</h2>
+    </div>
+    <div class="faq-art">
+      <!-- One-line question mark art -->
+      <svg width="160" height="160" viewBox="0 0 160 160" fill="none">
+        <path d="M60 55 Q60 30 80 30 Q100 30 100 50 Q100 65 80 70 L80 90" stroke="var(--teal-dark)" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="80" cy="110" r="5" stroke="var(--teal-dark)" stroke-width="2" fill="none"/>
+        <circle cx="80" cy="80" r="70" stroke="var(--teal-dark)" stroke-width="1.5" stroke-dasharray="6 4"/>
+      </svg>
+    </div>
+  </div>
+
+  <div class="faq-right">
+    <div class="faq-items">
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          Apa itu BYTEFEST?
+          <span class="faq-toggle">+</span>
+        </div>
+        <p class="faq-a">BYTEFEST adalah festival teknologi dan kreativitas yang menjadi wadah bagi pelajar dan mahasiswa untuk berkompetisi, berkolaborasi, dan berinovasi.</p>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          Siapa saja yang bisa ikut?
+          <span class="faq-toggle">+</span>
+        </div>
+        <p class="faq-a">BYTEFEST terbuka untuk pelajar SMA/SMK aktif dan mahasiswa D3/D4/S1 dari perguruan tinggi manapun di Indonesia.</p>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          Bagaimana cara mendaftar?
+          <span class="faq-toggle">+</span>
+        </div>
+        <p class="faq-a">Klik tombol "Daftar Sekarang", isi formulir pendaftaran dengan data diri dan tim, lalu tunggu konfirmasi dari panitia melalui email.</p>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          Apakah lomba berbayar?
+          <span class="faq-toggle">+</span>
+        </div>
+        <p class="faq-a">Pendaftaran untuk semua kategori gratis alias FREE! Tidak ada biaya apapun yang dikenakan kepada peserta.</p>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          Kapan pelaksanaan BYTEFEST 2026?
+          <span class="faq-toggle">+</span>
+        </div>
+        <p class="faq-a">Pendaftaran: 1–31 Januari 2026. Seleksi: 1–15 Februari 2026. Grand Final: 10 Maret 2026.</p>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          Bagaimana jika ada pertanyaan lain?
+          <span class="faq-toggle">+</span>
+        </div>
+        <p class="faq-a">Hubungi kami melalui email di contact@bytefest.id atau DM Instagram kami. Tim panitia siap membantu!</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <!-- One-line art bg -->
+  <svg class="cta-art" width="600" height="400" viewBox="0 0 600 400" fill="none">
+    <path d="M100 200 Q200 50 300 200 Q400 350 500 200 Q550 125 600 200" stroke="white" stroke-width="2"/>
+    <path d="M0 300 Q150 100 300 300 Q450 500 600 300" stroke="white" stroke-width="1"/>
+    <circle cx="100" cy="200" r="8" stroke="white" stroke-width="1.5" fill="none"/>
+    <circle cx="300" cy="200" r="8" stroke="white" stroke-width="1.5" fill="none"/>
+    <circle cx="500" cy="200" r="8" stroke="white" stroke-width="1.5" fill="none"/>
+  </svg>
+
+  <div class="cta-left">
+    <p class="cta-label">Siap Bersaing?</p>
+    <h2 class="cta-title">Daftarkan<br>Dirimu<br><em>Sekarang!</em></h2>
+    <p class="cta-desc">Jangan lewatkan kesempatan emas untuk berkompetisi, belajar, dan bertemu talenta terbaik Indonesia.</p>
+  </div>
+
+  <div class="cta-right">
+    <div class="cta-info-block">
+      <p class="cta-info-label">// Total Prize Pool</p>
+      <p class="cta-info-val">IDR 999.000.000</p>
+    </div>
+    <div class="cta-info-block">
+      <p class="cta-info-label">// Batas Pendaftaran</p>
+      <p class="cta-info-val">31 Januari 2026</p>
+    </div>
+    <div class="cta-info-block">
+      <p class="cta-info-label">// Kontak</p>
+      <p class="cta-info-val" style="font-size:1rem;">contact@bytefest.id</p>
+    </div>
+    <a href="#" class="btn-white">DAFTAR SEKARANG →</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">BYTE<span>FEST</span> 2026</div>
+  <p class="footer-copy">© 2026 BYTEFEST — Inovasi Tanpa Batas</p>
+  <div class="footer-socials">
+    <a href="#">Instagram</a>
+    <a href="#">Twitter</a>
+    <a href="#">YouTube</a>
+    <a href="#">Email</a>
+  </div>
+</footer>
+
+<script>
+  // Countdown
+  function updateCountdown() {
+    const target = new Date('2026-03-10T00:00:00');
+    const now = new Date();
+    const diff = target - now;
+    if (diff <= 0) {
+      document.getElementById('days').textContent = '00';
+      document.getElementById('hours').textContent = '00';
+      document.getElementById('mins').textContent = '00';
+      document.getElementById('secs').textContent = '00';
+      return;
+    }
+    const d = Math.floor(diff / 86400000);
+    const h = Math.floor((diff % 86400000) / 3600000);
+    const m = Math.floor((diff % 3600000) / 60000);
+    const s = Math.floor((diff % 60000) / 1000);
+    document.getElementById('days').textContent = String(d).padStart(2,'0');
+    document.getElementById('hours').textContent = String(h).padStart(2,'0');
+    document.getElementById('mins').textContent = String(m).padStart(2,'0');
+    document.getElementById('secs').textContent = String(s).padStart(2,'0');
+  }
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+
+  // FAQ
+  function toggleFaq(el) {
+    const item = el.closest('.faq-item');
+    item.classList.toggle('open');
+  }
+
+  // Mobile menu
+  function toggleMenu() {
+    document.getElementById('mobileMenu').classList.toggle('open');
+  }
+
+  // Scroll fade-in
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
